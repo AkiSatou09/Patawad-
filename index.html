@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patawad.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#18120f;
+    --parchment:#efe3d1;
+    --parchment-dim:rgba(239,227,209,.6);
+    --amber:#c9915a;
+    --amber-bright:#e3af7c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:'Lora', serif;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--amber); color:var(--ink); }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:5;
+    opacity:.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- ambient living background ---------- */
+  .ambient-bg{
+    position:fixed; inset:-20%; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 28% 22%, rgba(201,145,90,.07), transparent 42%),
+      radial-gradient(circle at 76% 68%, rgba(201,145,90,.05), transparent 46%),
+      radial-gradient(circle at 50% 95%, rgba(120,70,40,.06), transparent 50%);
+    animation: drift-bg 42s ease-in-out infinite alternate;
+  }
+  @keyframes drift-bg{
+    0%{ transform:translate(0,0) scale(1); }
+    100%{ transform:translate(-4%, 3%) scale(1.05); }
+  }
+
+  .embers{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .ember{
+    position:absolute; bottom:-4vh;
+    width:var(--s); height:var(--s); border-radius:50%;
+    background:radial-gradient(circle, var(--amber-bright), rgba(201,145,90,.15) 60%, transparent 75%);
+    opacity:0;
+    animation: rise var(--dur) linear var(--delay) infinite;
+  }
+  @keyframes rise{
+    0%{ transform:translate(0,0); opacity:0; }
+    8%{ opacity:.85; }
+    85%{ opacity:.4; }
+    100%{ transform:translate(var(--drift), -108vh); opacity:0; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:70vh; display:flex; align-items:center; justify-content:center;
+    padding:5rem 1.5rem 2rem; position:relative; z-index:1;
+  }
+  .hero-glow{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:55vw; height:55vw; max-width:560px; max-height:560px;
+    background:radial-gradient(circle, rgba(201,145,90,.13), transparent 68%);
+    animation: flicker 7s ease-in-out infinite; pointer-events:none;
+  }
+  @keyframes flicker{
+    0%,100%{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+    50%{ opacity:.72; transform:translate(-50%,-50%) scale(1.04); }
+  }
+  .hero h1{
+    font-family:'Cormorant Garamond', serif; font-weight:300; font-style:italic;
+    font-size:clamp(3.4rem, 13vw, 7.5rem); color:var(--parchment);
+    line-height:1; position:relative; z-index:1; text-align:center;
+  }
+
+  /* ---------- divider ---------- */
+  .divider{
+    width:1px; height:52px; margin:0 auto;
+    background:linear-gradient(180deg, transparent, var(--amber), transparent);
+    opacity:.55; position:relative; z-index:1;
+  }
+
+  /* ---------- stanza ---------- */
+  .stanza-section{
+    max-width:640px; margin:0 auto; padding:2.2rem 6vw 2.6rem;
+    position:relative; z-index:1;
+    opacity:0; transform:translateY(16px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .stanza-section.visible{ opacity:1; transform:translateY(0); }
+  .stanza-section p{
+    font-size:clamp(1.08rem, 1.9vw, 1.32rem); line-height:2;
+    font-style:italic; color:var(--parchment);
+  }
+  .stanza-section p em{
+    font-style:normal; color:var(--amber-bright);
+  }
+
+  footer{ height:8rem; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .stanza-section{ opacity:1; transform:none; }
+    .ember{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="ambient-bg" aria-hidden="true"></div>
+<div class="embers" aria-hidden="true">
+    <span class="ember" style="--s:3.0px; --dur:21.8s; --delay:-18.3s; --drift:3px; left:33.1%;"></span>
+    <span class="ember" style="--s:2.7px; --dur:20.1s; --delay:-19.1s; --drift:-5px; left:37.1%;"></span>
+    <span class="ember" style="--s:2.8px; --dur:19.1s; --delay:-0.2s; --drift:-30px; left:8.7%;"></span>
+    <span class="ember" style="--s:4.7px; --dur:25.4s; --delay:-6.1s; --drift:-8px; left:23.4%;"></span>
+    <span class="ember" style="--s:2.7px; --dur:24.3s; --delay:-13.0s; --drift:-28px; left:95.7%;"></span>
+    <span class="ember" style="--s:3.6px; --dur:23.8s; --delay:-15.7s; --drift:7px; left:13.3%;"></span>
+    <span class="ember" style="--s:3.8px; --dur:20.6s; --delay:-18.5s; --drift:-35px; left:63.3%;"></span>
+    <span class="ember" style="--s:4.9px; --dur:19.1s; --delay:-12.5s; --drift:7px; left:21.8%;"></span>
+    <span class="ember" style="--s:3.5px; --dur:23.5s; --delay:-3.2s; --drift:-20px; left:45.5%;"></span>
+    <span class="ember" style="--s:4.3px; --dur:24.5s; --delay:-2.5s; --drift:-17px; left:57.1%;"></span>
+    <span class="ember" style="--s:2.9px; --dur:19.0s; --delay:-1.8s; --drift:-28px; left:96.1%;"></span>
+    <span class="ember" style="--s:2.6px; --dur:22.0s; --delay:-1.7s; --drift:6px; left:48.9%;"></span>
+    <span class="ember" style="--s:3.6px; --dur:22.3s; --delay:-5.7s; --drift:6px; left:86.0%;"></span>
+    <span class="ember" style="--s:5.4px; --dur:25.3s; --delay:-8.6s; --drift:13px; left:45.8%;"></span>
+    <span class="ember" style="--s:5.0px; --dur:21.8s; --delay:3.8s; --drift:26px; left:7.8%;"></span>
+    <span class="ember" style="--s:3.9px; --dur:22.0s; --delay:-19.5s; --drift:-3px; left:29.3%;"></span>
+</div>
+
+<header class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <h1>Patawad.</h1>
+</header>
+
+<main>
+
+  <div class="divider" aria-hidden="true"></div>
+  <section class="stanza-section">
+    <p>Alam kong may sugat akong iniwan, kahit hindi hangad ng puso, sinta,<br>
+    Pinalamig ko ang init na noo'y sagana sa pagitan natin.<br>
+    Hinayaan kitang manlimos ng sagot sa dilim ng aking katahimikan,<br>
+    <em>Pinapasan ko sa'yo ang bigat na hindi naman ikaw ang may gawa.</em></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+  <section class="stanza-section">
+    <p>Nangako akong 'di kita sasaktan, ngunit ako mismo ang sumira ng sinumpaan,<br>
+    Ikaw ang mainit na apoy na dapat sana'y aking inaalagaan, hindi pinaglalaho.<br>
+    Sa halip na maging kanlungan mo sa hagupit ng bagyo, sinta<br>
+    <em>Ako pa mismo ang naging unos na tumangay sa'yong kapayapaan.</em></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+  <section class="stanza-section">
+    <p>Kung mababawi lang ang panahong nasayang, hahagurin ko ang bawat sugat,<br>
+    Bawat sugat na aking naidulot,<br>
+    Wala akong ibang hangad kundi makita kang ngumiti ng matamis, aking sinta,<br>
+    <em>Hindi ang luhang dulot ko, lalo't ako mismo ang naging dahilan nito.</em></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+  <section class="stanza-section">
+    <p>Kaya ngayon, hayaan mong buksan ko ang pusong matagal nang nagkubli,<br>
+    Walang lihim, walang pagkukunwari, lantad ako sa iyong harapan.<br>
+    Mahal kita, at ito'y hindi lamang salitang lumilipad na parang usok,<br>
+    <em>Kundi sumpang aking dadalhin, hanggang sa huling pintig ng puso.</em></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+  <section class="stanza-section">
+    <p>Mula ngayon, gagawing santuwaryo ang bawat pagmamahal na ibibigay,<br>
+    Iingatan, ipagtatanggol, mamahalin nang walang pag-aalinlangan.<br>
+    Hindi na muling magbabalik ang sakit na aking idinulot,<br>
+    <em>Ikaw lamang, hanggang wakas, ang nais kong mahalin nang tapat, nang totoo.</em></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+  <section class="stanza-section">
+    <p>Hayaan mong ang bawat bukas ay maging patunay ng aking pagbabago,<br>
+    Bawat umaga'y gagawin kong dahilan para lalo kang mahalin.<br>
+    Sa'yo ko lang natagpuan ang tahimik na ligaya ng puso,<br>
+    <em>Kaya't ikaw lamang, magpakailanman, ang aking pipiliin.</em></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+</main>
+
+<footer aria-hidden="true"></footer>
+
+<script>
+  const revealTargets = document.querySelectorAll('.stanza-section');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  revealTargets.forEach(t => io.observe(t));
+</script>
+
+</body>
+      </html>
+
